@@ -1,29 +1,29 @@
 /*
-ApexCare Pharmacy Color Palette:
-Primary Blue: #0284c7
-Teal Accent: #0d9488
-Neutral Light:#f8fafc
-Dark Slate: #0f172a
+  JoCare Pharmacy - Complete Multi-Page Stylesheet
+  Color Palette (from Proposal):
+  Primary Blue:  #0284c7
+  Teal Accent:   #0d9488
+  Neutral Light: #f8fafc
+  Dark Slate:    #0f172a
 */
 
-/* Base Styles */
+/* Base & Accessibility Reset */
 * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
-
 
 html {
   scroll-behavior: smooth;
 }
 
 body {
-    font-family: 'Segoe UI', 'Inter', Arial, sans-serif;
-    font-size: 17px;
-    line-height: 1.6;
-    color: #0f172a;
-    background-color:#f8fafc;
+  font-family: 'Segoe UI', 'Inter', Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.65;
+  color: #0f172a;
+  background-color: #f8fafc;
 }
 
 img {
@@ -32,15 +32,16 @@ img {
 }
 
 a {
-  color: #0284c7
+  color: #0284c7;
 }
 
 :focus-visible {
-  outline: 3px solid #0d9488
+  outline: 3px solid #0d9488;
+  outline-offset: 2px;
 }
 
 .container {
-  max-width: 1100px;
+  max-width: 1120px;
   margin: 0 auto;
   padding: 0 20px;
 }
@@ -69,6 +70,17 @@ a {
 
 .top-bar a:hover{
   text-decoration:underline
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background-color: #1e293b;
+  padding: 2px 10px;
+  border-radius: 99px;
+  font-size: 0.85rem;
+  font-weight: 600;
 }
 
 .status-dot {
@@ -152,6 +164,8 @@ nav a.active {
   text-decoration: none;
   border: 2px solid #0d9488;
   border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
 }
 
 .button-primary:hover {
@@ -166,11 +180,14 @@ nav a.active {
   margin-bottom: 10px;
   background-color: transparent;
   color: #ffffff;
-  font-weight: bold;
+  font-weight: 700;
   font-size: 1rem;
+  font-family: inherit;
   text-decoration: none;
   border: 2px solid #ffffff;
   border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
 }
 
 .button-outline:hover {
@@ -213,8 +230,9 @@ nav a.active {
 
 .hero-tagline {
   font-size: 1.15rem;
-  max-width: 600px;
+  max-width: 620px;
   margin-bottom: 26px;
+  color: #f1f5f9;
 }
 
 .hero-actions {
@@ -278,8 +296,11 @@ nav a.active {
 
 .section-label {
   color: #0d9488;
-  font-weight: bold;
-  margin-bottom: 6px;
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
 }
 
 h2 {
@@ -344,16 +365,24 @@ h2 {
 
 /* Cards Grid */
 .card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
   gap: 24px;
-  display : flex;
+}
+
+.card-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
 }
 
 .card {
-  flex: 1;
   background-color: #ffffff;
   border: 1px solid #cbd5e1;
   border-radius: 10px;
   overflow: hidden;
+  display: flex;
+  flex-direction: column;
 }
 
 .card img {
@@ -371,6 +400,11 @@ h2 {
   text-align: center;
   padding: 36px 16px;
   border-bottom: 1px solid #cbd5e1;
+}
+
+.product-banner.teal {
+  background-color: #ccfbf1;
+  color: #0f766e;
 }
 
 .card-body {
@@ -397,6 +431,14 @@ h2 {
   text-decoration: underline;
 }
 
+.category-tag {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #0d9488;
+  margin-bottom: 4px;
+}
+
 .price {
   font-size: 1.2rem;
   font-weight: bold;
@@ -414,47 +456,195 @@ h2 {
   border-radius: 20px;
 }
 
-/* About Section */
-.about-layout {
+.status-badge.low {
+  background-color: #fef3c7;
+  color: #92400e;
+}
+
+
+/* Product Catalog Search & Filter Bar */
+.catalog-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 18px;
+  margin-bottom: 28px;
+}
+
+.search-input {
+  flex: 1;
+  min-width: 240px;
+  padding: 12px 16px;
+  font-size: 1rem;
+  font-family: inherit;
+  border: 2px solid #94a3b8;
+  border-radius: 8px;
+}
+
+.filter-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filter-btn {
+  padding: 10px 16px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-family: inherit;
+  background-color: #f1f5f9;
+  color: #0f172a;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.filter-btn:hover {
+  border-color: #0284c7;
+  color: #0284c7;
+}
+
+.filter-btn.active {
+  background-color: #0284c7;
+  color: #ffffff;
+  border-color: #0284c7;
+}
+
+/* Interactive Forms & Contact Layout */
+.contact-layout {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.form-card {
+  background-color: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 28px;
+  margin-bottom: 28px;
+  scroll-margin-top: 90px;
+}
+
+.form-card h2 {
+  font-size: 1.55rem;
+  margin-bottom: 6px;
+}
+
+.form-card > p {
+  color: #475569;
+  margin-bottom: 18px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.form-group {
+  margin-bottom: 16px;
+}
+
+label {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 6px;
+  color: #0f172a;
+}
+
+input[type="text"],
+input[type="tel"],
+input[type="email"],
+input[type="date"],
+input[type="file"],
+select,
+textarea {
+  width: 100%;
+  padding: 12px 14px;
+  font-size: 1rem;
+  font-family: inherit;
+  color: #0f172a;
+  background-color: #ffffff;
+  border: 2px solid #94a3b8;
+  border-radius: 8px;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: #0284c7;
+  outline: none;
+}
+
+.checkbox-label {
   display: flex;
   align-items: center;
-  gap: 48px;
+  gap: 10px;
+  font-weight: 600;
+  cursor: pointer;
 }
 
-.about-text {
-  flex: 1;
+.checkbox-label input {
+  width: 18px;
+  height: 18px;
 }
 
-.section-label {
-  color: #0d9488;
-  font-weight: bold;
-  text-transform: uppercase;
-  font-size: 0.85rem;
-  letter-spacing: 0.5px;
-  margin-bottom: 8px;
+.form-feedback {
+  display: none;
+  margin-top: 16px;
+  padding: 16px;
+  border-radius: 8px;
+  background-color: #dcfce7;
+  border: 1px solid #16a34a;
+  color: #14532d;
+  font-weight: 600;
 }
 
-.about-text h2 {
-  font-size: 1.9rem;
-  color: #0f172a;
-  margin-bottom: 16px;
-}
-
-.about-text p {
-  color: #334155;
-  margin-bottom: 16px;
-}
-
-.about-image {
-  flex: 1;
-}
-
-.about-image img {
-  width: 100%;
-  border-radius: 12px;
+.sidebar-card {
+  background-color: #ffffff;
   border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 24px;
 }
 
+.sidebar-card h3 {
+  font-size: 1.25rem;
+  margin-bottom: 12px;
+  color: #0f172a;
+}
+
+.hours-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 16px;
+}
+
+.hours-table td {
+  padding: 8px 0;
+  border-bottom: 1px solid #e2e8f0;
+  font-size: 0.95rem;
+}
+
+.hours-table td:last-child {
+  text-align: right;
+  font-weight: 600;
+}
+
+.map-frame {
+  width: 100%;
+  height: 240px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  margin-top: 12px;
+}
 
 
 /* Call-to-Action Banner */
