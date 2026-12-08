@@ -439,6 +439,8 @@ h2 {
 }
 
 .card-link {
+  display: inline-block;
+  margin-top: 10px;
   color: #0284c7;
   font-weight: bold;
   text-decoration: none;

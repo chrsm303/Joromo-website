@@ -1,4 +1,5 @@
 
+// 1. Live Daily Operating Status Indicator (Top Bar)
 function updateStoreStatus() {
   const now = new Date();
   const day = now.getDay(); // 0 = Sun, 1-6 = Mon-Sat
