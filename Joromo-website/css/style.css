@@ -47,29 +47,29 @@ a {
 }
 
 /* Top Bar Information */
-
 .top-bar {
-    background-color: #0f172a;
-    color: #e2e8f0;
-    font-size: 0.9rem;
-    padding: 8px 0;
+  background-color: #0f172a;
+  color: #e2e8f0;
+  font-size: 0.9rem;
+  padding: 8px 0;
 }
 
-.top-bar .container{
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap:8px;
+.top-bar .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
-.top-bar a{
-     color: #ffffff;
-    text-decoration: none;
-    font-weight: bold;
+.top-bar a {
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: bold;
 }
 
-.top-bar a:hover{
-  text-decoration:underline
+.top-bar a:hover {
+  text-decoration: underline;
 }
 
 .status-pill {
@@ -93,7 +93,6 @@ a {
 .status-dot.closed {
   background-color: #f59e0b;
 }
-
 
 /* Header & Navigation */
 header {
@@ -277,7 +276,7 @@ nav a.active {
 }
 
 /* Content Sections */
-.section-white{
+.section-white {
   background-color: #ffffff;
   padding: 60px 0;
   border-bottom: 1px solid #e2e8f0;
@@ -363,7 +362,7 @@ h2 {
   font-weight: 700;
 }
 
-/* Cards Grid */
+/* Cards Grid & Feature Boxes */
 .card-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -374,6 +373,24 @@ h2 {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 20px;
+}
+
+.feature-box {
+  background-color: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 20px;
+}
+
+.feature-box h3 {
+  font-size: 1.15rem;
+  margin-bottom: 8px;
+  color: #0f172a;
+}
+
+.feature-box p {
+  color: #475569;
+  font-size: 0.95rem;
 }
 
 .card {
@@ -460,7 +477,6 @@ h2 {
   background-color: #fef3c7;
   color: #92400e;
 }
-
 
 /* Product Catalog Search & Filter Bar */
 .catalog-controls {
@@ -646,7 +662,6 @@ textarea:focus {
   margin-top: 12px;
 }
 
-
 /* Call-to-Action Banner */
 .c-banner {
   background-color: #0284c7;
@@ -703,16 +718,21 @@ footer a:hover {
   font-size: 0.9rem;
 }
 
-
 @media (max-width: 768px) {
   .hero h1 {
     font-size: 2rem;
   }
 
   .about-layout,
-  .card-grid,
+  .about-layout.reverse,
   .footer-grid {
     flex-direction: column;
   }
-}
 
+  .card-grid,
+  .card-grid-4,
+  .contact-layout,
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+}
