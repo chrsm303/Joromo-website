@@ -1,4 +1,3 @@
-
 // 1. Live Daily Operating Status Indicator (Top Bar)
 function updateStoreStatus() {
   const now = new Date();
@@ -33,7 +32,7 @@ function updateStoreStatus() {
   const badgeEl = document.getElementById("live-status-text");
   const dotEl = document.getElementById("live-status-dot");
   if (badgeEl) badgeEl.textContent = statusText;
-  if (dotEl && !isOpen) dotEl.classList.add("closed");
+  if (dotEl) dotEl.classList.toggle("closed", !isOpen);
 }
 
 // 2. OTC Product Catalog Search & Category Filter (products.html)
@@ -84,6 +83,28 @@ function setupCatalogFilters() {
   });
 }
 
+function renderFeedback(feedbackEl, parts) {
+  feedbackEl.textContent = "";
+  parts.forEach((part) => {
+    if (typeof part === "string") {
+      feedbackEl.appendChild(document.createTextNode(part));
+    } else if (part && part.strong) {
+      const strongEl = document.createElement("strong");
+      strongEl.textContent = part.strong;
+      feedbackEl.appendChild(strongEl);
+    }
+  });
+  feedbackEl.style.display = "block";
+}
+
+function getLocalTodayISO() {
+  const now = new Date();
+  const year = now.getFullYear();
+  const month = String(now.getMonth() + 1).padStart(2, "0");
+  const day = String(now.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
+
 // 3. Interactive Forms with Reference Number Generation (contact.html)
 function setupForms() {
   // Prescription Refill Form
@@ -97,13 +118,14 @@ function setupForms() {
       const refCode = "JC-RX-" + Math.floor(100000 + Math.random() * 900000);
 
       const feedback = document.getElementById("refill-feedback");
-      feedback.style.display = "block";
-      feedback.innerHTML =
-        "Thank you, " + name + "! Your prescription refill request (RX #" + rx + ") has been received. " +
-        "Reference ID: <strong>" + refCode + "</strong>. " +
-        (delivery
+      renderFeedback(feedback, [
+        `Thank you, ${name}! Your prescription refill request (RX #${rx}) has been received. Reference ID: `,
+        { strong: refCode },
+        ". ",
+        delivery
           ? "Our team will call you shortly to confirm your senior/home delivery window."
-          : "Your medication will be prepared for priority in-store pickup.");
+          : "Your medication will be prepared for priority in-store pickup."
+      ]);
       refillForm.reset();
     });
   }
@@ -111,6 +133,11 @@ function setupForms() {
   // Health Consultation & Vaccination Scheduler Form
   const bookingForm = document.getElementById("booking-form");
   if (bookingForm) {
+    const dateInput = document.getElementById("book-date");
+    if (dateInput) {
+      dateInput.min = getLocalTodayISO();
+    }
+
     bookingForm.addEventListener("submit", function (e) {
       e.preventDefault();
       const name = document.getElementById("book-name").value.trim();
@@ -120,11 +147,17 @@ function setupForms() {
       const refCode = "JC-APT-" + Math.floor(1000 + Math.random() * 9000);
 
       const feedback = document.getElementById("booking-feedback");
-      feedback.style.display = "block";
-      feedback.innerHTML =
-        "Appointment Confirmed for " + name + "! Service: <strong>" + service + "</strong> on " +
-        date + " (" + time + "). Booking Code: <strong>" + refCode + "</strong>.";
+      renderFeedback(feedback, [
+        `Appointment Confirmed for ${name}! Service: `,
+        { strong: service },
+        ` on ${date} (${time}). Booking Code: `,
+        { strong: refCode },
+        "."
+      ]);
       bookingForm.reset();
+      if (dateInput) {
+        dateInput.min = getLocalTodayISO();
+      }
     });
   }
 
@@ -135,9 +168,9 @@ function setupForms() {
       e.preventDefault();
       const name = document.getElementById("qa-name").value.trim();
       const feedback = document.getElementById("qa-feedback");
-      feedback.style.display = "block";
-      feedback.innerHTML =
-        "Message sent, " + name + "! A licensed JoCare Pharmacy pharmacist will respond to your non-emergency inquiry within 2 business hours.";
+      renderFeedback(feedback, [
+        `Message sent, ${name}! A licensed JoCare Pharmacy pharmacist will respond to your non-emergency inquiry within 2 business hours.`
+      ]);
       qaForm.reset();
     });
   }
